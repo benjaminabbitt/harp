@@ -1,0 +1,33 @@
+# Git hooks (lefthook). Install once per clone: `just hooks-install`
+# (worktrees share .git/hooks).
+#
+# cargo-local-pins: a commit moves the pins of the dependencies developed
+# locally (the home config's entry for this project, or a checkout on the
+# same branch name) to their checkouts' HEADs and stages the UNPATCHED lock;
+# the post hooks patch the working tree back so builds use the local
+# checkouts. Without cargo-local-pins installed each hook says so and passes.
+pre-commit:
+  commands:
+    repin:
+      priority: -1
+      run: if command -v cargo-local-pins >/dev/null 2>&1; then cargo local-pins repin --stage; else echo "cargo-local-pins is not installed, pins not repinned"; fi
+
+post-commit:
+  commands:
+    reapply:
+      run: if command -v cargo-local-pins >/dev/null 2>&1; then cargo local-pins --reapply; else echo "cargo-local-pins is not installed, pins not reapplied"; fi
+
+post-merge:
+  commands:
+    reapply:
+      run: if command -v cargo-local-pins >/dev/null 2>&1; then cargo local-pins --reapply; else echo "cargo-local-pins is not installed, pins not reapplied"; fi
+
+post-checkout:
+  commands:
+    reapply:
+      run: if command -v cargo-local-pins >/dev/null 2>&1; then cargo local-pins --reapply; else echo "cargo-local-pins is not installed, pins not reapplied"; fi
+
+post-rewrite:
+  commands:
+    reapply:
+      run: if command -v cargo-local-pins >/dev/null 2>&1; then cargo local-pins --reapply; else echo "cargo-local-pins is not installed, pins not reapplied"; fi
