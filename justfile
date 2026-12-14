@@ -186,3 +186,7 @@ publish-npm-dry: build-wasm
 tag VERSION:
     git tag -a {{VERSION}} -m "Release {{VERSION}}"
     git push origin {{VERSION}}
+
+# Wire lefthook.yml into .git/hooks (once per clone; worktrees share it).
+hooks-install:
+    lefthook install
